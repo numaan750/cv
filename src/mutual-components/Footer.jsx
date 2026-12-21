@@ -21,17 +21,12 @@ export default function Footer() {
   const router = useRouter();
 
   const handleHomeClick = (event) => {
-    event.preventDefault();
-    scrollToSection("home", pathname, router);
-  };
-
-  const handleBlogClick = (event) => {
-    if (pathname !== "/blog") {
+    if (pathname !== "/") {
       return;
     }
 
     event.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToSection("home", pathname, router);
   };
 
   return (
@@ -101,9 +96,6 @@ export default function Footer() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  onClick={
-                    link.href === "/blog" ? handleBlogClick : undefined
-                  }
                   className="text-base font-semibold text-neutral-900 transition-colors duration-300 hover:text-purple-700 sm:text-lg"
                 >
                   {link.label}

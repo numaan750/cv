@@ -113,19 +113,12 @@ export default function Navbar() {
   }, [pathname, scrollToSection]);
 
   const handleLogoClick = (event) => {
-    event.preventDefault();
-    scrollToSection("home");
-  };
-
-  const handleBlogClick = (event) => {
-    if (pathname !== "/blog") {
+    if (pathname !== "/") {
       return;
     }
 
     event.preventDefault();
-    setMenuOpen(false);
-    setIsHidden(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToSection("home");
   };
 
   return (
@@ -189,7 +182,6 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                onClick={link.href === "/blog" ? handleBlogClick : undefined}
                 className={className}
               >
                 {link.name}
@@ -232,12 +224,7 @@ export default function Navbar() {
                   <Link
                     key={link.name}
                     href={link.href}
-                    onClick={(event) => {
-                      setMenuOpen(false);
-                      if (link.href === "/blog") {
-                        handleBlogClick(event);
-                      }
-                    }}
+                    onClick={() => setMenuOpen(false)}
                     className={`block rounded-xl px-4 py-3 text-[14px] font-medium transition-colors ${
                     index === 0
                       ? "bg-[#F1E9FF] text-[#6820C8]"
