@@ -25,6 +25,15 @@ export default function Footer() {
     scrollToSection("home", pathname, router);
   };
 
+  const handleBlogClick = (event) => {
+    if (pathname !== "/blog") {
+      return;
+    }
+
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="w-full">
       {/* Download App */}
@@ -92,6 +101,9 @@ export default function Footer() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  onClick={
+                    link.href === "/blog" ? handleBlogClick : undefined
+                  }
                   className="text-base font-semibold text-neutral-900 transition-colors duration-300 hover:text-purple-700 sm:text-lg"
                 >
                   {link.label}
