@@ -1,14 +1,18 @@
 export const PENDING_SECTION_KEY = "resume-builder:pending-section";
 
 export function scrollToSection(sectionId, pathname = "/", router) {
-  const section = document.getElementById(sectionId);
-  if (!section) {
-    if (pathname !== "/" && router) {
-      window.sessionStorage.setItem(PENDING_SECTION_KEY, sectionId);
-      router.push("/", { scroll: false });
-      return true;
+  if (pathname !== "/") {
+    if (!router) {
+      return false;
     }
 
+    window.sessionStorage.setItem(PENDING_SECTION_KEY, sectionId);
+    router.push("/", { scroll: false });
+    return true;
+  }
+
+  const section = document.getElementById(sectionId);
+  if (!section) {
     return false;
   }
 

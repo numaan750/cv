@@ -37,6 +37,10 @@ export default function Navbar() {
       setMenuOpen(false);
       setIsHidden(false);
 
+      if (pathname !== "/") {
+        return scrollToPageSection(sectionId, pathname, router);
+      }
+
       const section = document.getElementById(sectionId);
       if (!section) {
         return scrollToPageSection(sectionId, pathname, router);
