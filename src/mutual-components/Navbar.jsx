@@ -8,23 +8,32 @@ import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
 import { FaApple } from "react-icons/fa";
 import { APP_STORE_URL } from "@/lib/links";
 import {
+  getHomeContent,
+  getHomePathFromPathname,
+  getLocaleFromPathname,
+  isHomePath,
+  localeConfig,
+} from "@/lib/homeLocales";
+import {
   clearPendingSection,
   getPendingSection,
   scrollToSection as scrollToPageSection,
 } from "@/lib/scrollToSection";
 
-const navLinks = [
-  { name: "Home", section: "home" },
-  { name: "Feature", section: "features" },
-  { name: "Templates", section: "templates" },
-  { name: "FAQ", section: "faq" },
-  { name: "Blog", href: "/blog" },
-  { name: "About Us", section: "about" },
-];
-
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const locale = getLocaleFromPathname(pathname);
+  const content = getHomeContent(locale).nav;
+  const homePath = getHomePathFromPathname(pathname);
+  const navLinks = [
+    { name: content.home, section: "home" },
+    { name: content.features, section: "features" },
+    { name: content.templates, section: "templates" },
+    { name: content.faq, section: "faq" },
+    { name: content.blog, href: "/blog" },
+    { name: content.about, section: "about" },
+  ];
   const [menuOpen, setMenuOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const lastScrollY = useRef(0);
@@ -36,10 +45,6 @@ export default function Navbar() {
     (sectionId) => {
       setMenuOpen(false);
       setIsHidden(false);
-
-      if (pathname !== "/") {
-        return scrollToPageSection(sectionId, pathname, router);
-      }
 
       const section = document.getElementById(sectionId);
       if (!section) {
@@ -102,7 +107,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (!isHomePath(pathname)) return;
 
     const pendingSection = getPendingSection();
     if (!pendingSection) return;
@@ -117,7 +122,7 @@ export default function Navbar() {
   }, [pathname, scrollToSection]);
 
   const handleLogoClick = (event) => {
-    if (pathname !== "/") {
+    if (!isHomePath(pathname)) {
       return;
     }
 
@@ -128,6 +133,8 @@ export default function Navbar() {
   return (
     <header
       data-site-navbar
+      lang={localeConfig[locale].language}
+      dir={locale === "sa" ? "rtl" : "ltr"}
       className={`sticky top-0 z-50 w-full bg-gradient-to-r from-[#6720E8] to-[#8225ED] py-3 transition-transform duration-300 ease-in-out ${
         isHidden ? "-translate-y-full" : "translate-y-0"
       }`}
@@ -137,7 +144,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? content.closeMenu : content.openMenu}
           aria-expanded={menuOpen}
           className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition hover:bg-white/15 lg:hidden"
         >
@@ -146,13 +153,13 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link
-          href="/"
+          href={homePath}
           onClick={handleLogoClick}
           className="flex items-center gap-2 text-white max-sm:mr-auto max-sm:ml-1 sm:max-lg:absolute sm:max-lg:left-1/2 sm:max-lg:-translate-x-1/2"
         >
           <Image
             src="/Resume-Builder-logo.png"
-            alt="Logo"
+            alt={content.logoAlt}
             width={32}
             height={32}
             priority
@@ -199,11 +206,11 @@ export default function Navbar() {
           href={APP_STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Download Resume Builder App"
+          aria-label={content.downloadLabel}
           className="flex h-9 items-center gap-2 rounded-full bg-white px-3 text-[12px] lg:text-[16px] font-semibold text-black transition hover:bg-[#F1E9FF] sm:px-4"
         >
           <FaApple size={17} aria-hidden="true" className="mb-0.5" />
-          <span>Download App</span>
+          <span>{content.download}</span>
         </Link>
 
         {/* Mobile / Tablet Dropdown */}
@@ -216,7 +223,9 @@ export default function Navbar() {
                     key={link.name}
                     type="button"
                     onClick={() => scrollToSection(link.section)}
-                    className={`w-full rounded-xl px-4 py-3 text-left text-[14px] font-medium transition-colors ${
+                    className={`w-full rounded-xl px-4 py-3 ${
+                      locale === "sa" ? "text-right" : "text-left"
+                    } text-[14px] font-medium transition-colors ${
                       index === 0
                         ? "bg-[#F1E9FF] text-[#6820C8]"
                         : "text-gray-800 hover:bg-[#F9F6FF]"
@@ -229,7 +238,9 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`block rounded-xl px-4 py-3 text-[14px] font-medium transition-colors ${
+                    className={`block rounded-xl px-4 py-3 ${
+                      locale === "sa" ? "text-right" : "text-left"
+                    } text-[14px] font-medium transition-colors ${
                     index === 0
                       ? "bg-[#F1E9FF] text-[#6820C8]"
                       : "text-gray-800 hover:bg-[#F9F6FF]"

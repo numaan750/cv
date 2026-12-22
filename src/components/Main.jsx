@@ -1,24 +1,27 @@
-import React from 'react'
-import Hero from './Hero'
-import Tamplates from './Templates'
-import Stepcard from './StepCard'
-import AboutApp from './AboutApp'
-import Testimonials from './Testimonials'
-import Faqs from './Faqs'
-import Contact from './Contact'
+import Hero from "./Hero";
+import ResumeBuilderDefinition from "./ResumeBuilderDefinition";
+import ResumeBuilderBenefits from "./ResumeBuilderBenefits";
+import StepCard from "./StepCard";
+import AboutApp from "./AboutApp";
+import {
+  LazyContact,
+  LazyFaqs,
+  LazyTemplates,
+  LazyTestimonials,
+} from "./LazyHomeSections";
 
-const Main = () => {
+export default function Main({ locale = "us" }) {
   return (
     <div>
-        <Hero />
-        <Tamplates />
-        <Stepcard />
-        <AboutApp />
-        <Testimonials />
-        <Faqs />
-        <Contact />
+      <Hero locale={locale} />
+      <ResumeBuilderDefinition locale={locale} />
+      <LazyTemplates locale={locale} />
+      <StepCard locale={locale} />
+      <ResumeBuilderBenefits locale={locale} />
+      <AboutApp locale={locale} />
+      <LazyTestimonials locale={locale} />
+      <LazyFaqs locale={locale} />
+      <LazyContact locale={locale} />
     </div>
-  )
+  );
 }
-
-export default Main

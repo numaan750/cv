@@ -6,32 +6,28 @@ import Link from "next/link";
 import { HiArrowRight, HiChevronLeft, HiChevronRight } from "react-icons/hi";
 import { LuLayers } from "react-icons/lu";
 import { APP_STORE_URL } from "@/lib/links";
+import { getHomeContent } from "@/lib/homeLocales";
 
 const templates = [
   {
     id: 1,
     src: "/home-images/Pick-From-Professional-Resume-Templates.png",
-    alt: "Richard Morrison resume template",
   },
   {
     id: 2,
     src: "/home-images/Pick-From-Professional-Resume-Templates-1.png",
-    alt: "Lisa Eisenhower resume template",
   },
   {
     id: 3,
     src: "/home-images/Pick-From-Professional-Resume-Template.png",
-    alt: "Jessica Morrison resume template",
   },
   {
     id: 4,
     src: "/home-images/Pick-From-Professional-Resume-Templates-3.png",
-    alt: "Angela Thomson resume template",
   },
   {
     id: 5,
     src: "/home-images/Pick-From-Professional-Resume-Templates-4.png",
-    alt: "Christina resume template",
   },
 ];
 
@@ -43,7 +39,8 @@ const slotStyles = {
   2: "hidden w-[17%] sm:block",
 };
 
-export default function Templates() {
+export default function Templates({ locale = "us" }) {
+  const content = getHomeContent(locale).templates;
   const [active, setActive] = useState(2);
   const total = templates.length;
 
@@ -60,7 +57,10 @@ export default function Templates() {
 
   const visible = [-2, -1, 0, 1, 2].map((offset) => ({
     offset,
-    item: templates[(active + offset + total) % total],
+    item: {
+      ...templates[(active + offset + total) % total],
+      alt: content.imageAlts[(active + offset + total) % total],
+    },
   }));
 
   return (
@@ -70,16 +70,15 @@ export default function Templates() {
           <div className="flex items-center gap-[10px] rounded-full border border-[#6B15C6] bg-white px-[18px] py-[8px] text-[#6B15C6] shadow-[0_0_40px_#6B15C659]">
             <LuLayers size={18} />
             <span className="text-[14px] font-semibold sm:text-[16px]">
-              Resume Template
+              {content.badge}
             </span>
           </div>
           <h2 className="text-center text-[26px] font-bold leading-[1.2] text-black sm:text-[38px] lg:text-[44px] xl:text-[48px]">
-            Pick From Professional{" "}
-            <span className="text-[#6B15C6]">Resume Templates</span>
+            {content.headingBefore}{" "}
+            <span className="text-[#6B15C6]">{content.headingHighlight}</span>
           </h2>
           <p className="max-w-[640px] text-center text-[15px] leading-[1.6] text-black sm:text-[18px]">
-            Capture, ask or search — get AI-powered market analysis in seconds,
-            no matter where you start.
+            {content.intro}
           </p>
         </div>
         <div className="relative aspect-[0.8/1] w-full max-w-full sm:aspect-[2.6/1]">
@@ -90,8 +89,10 @@ export default function Templates() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActive(templates.indexOf(item))}
-                aria-label={`Show ${item.alt}`}
+                onClick={() =>
+                  setActive(templates.findIndex((template) => template.id === item.id))
+                }
+                aria-label={`${content.show} ${item.alt}`}
                 className={`shrink-0 transition-all duration-300 ${slotStyles[offset]}`}
               >
                 <Image
@@ -99,6 +100,7 @@ export default function Templates() {
                   alt={item.alt}
                   width={500}
                   height={720}
+                  sizes="(max-width: 640px) 74vw, 25vw"
                   className={`h-auto w-full rounded-[12px] object-contain sm:rounded-[16px] ${
                     offset === 0
                       ? "border-[3px] border-[#6B15C6] shadow-[0_0_40px_#6B15C659]"
@@ -113,7 +115,7 @@ export default function Templates() {
           <button
             type="button"
             onClick={goPrev}
-            aria-label="Previous template"
+            aria-label={content.previous}
             className="flex h-[36px] w-[36px] items-center cursor-pointer justify-center rounded-full border border-[#00000033] bg-white text-[#6B15C6] transition hover:bg-[#F3EDFF]"
           >
             <HiChevronLeft size={20} />
@@ -125,7 +127,7 @@ export default function Templates() {
                 key={item.id}
                 type="button"
                 onClick={() => setActive(index)}
-                aria-label={`Go to template ${index + 1}`}
+                aria-label={`${content.goTo} ${index + 1}`}
                 className={`h-[10px] w-[10px] rounded-full transition-colors sm:h-[12px] sm:w-[12px] ${
                   index === active ? "bg-[#6B15C6]" : "bg-[#6B15C633]"
                 }`}
@@ -136,7 +138,7 @@ export default function Templates() {
           <button
             type="button"
             onClick={goNext}
-            aria-label="Next template"
+            aria-label={content.next}
             className="flex h-[36px] w-[36px] items-center cursor-pointer justify-center rounded-full border border-[#00000033] bg-white text-[#6B15C6] transition hover:bg-[#F3EDFF]"
           >
             <HiChevronRight size={20} />
@@ -148,7 +150,7 @@ export default function Templates() {
           rel="noopener noreferrer"
           className="flex h-[48px] items-center gap-[10px] rounded-full border border-[#00000033] bg-gradient-to-b from-[#954CF2] to-[#5412C3] px-[24px] text-[15px] font-semibold text-white transition hover:opacity-90 sm:h-[52px] sm:text-[16px]"
         >
-          <span>See All Resume Template</span>
+          <span>{content.cta}</span>
           <HiArrowRight size={20} />
         </Link>
       </div>

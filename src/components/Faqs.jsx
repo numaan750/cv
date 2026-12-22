@@ -2,36 +2,10 @@
 
 import { useState } from "react";
 import { FiChevronDown, FiChevronUp, FiHelpCircle } from "react-icons/fi";
+import { getHomeContent } from "@/lib/homeLocales";
 
-const faqs = [
-  {
-    question: "What is the Resume Builder app?",
-    answer:
-      "It’s a tool that helps you create professional resumes quickly using ready-made templates, customizable sections, and smart content suggestions.",
-  },
-  {
-    question: "How does the app work?",
-    answer:
-      "Choose a template, fill in your details, customize the sections, and download your resume in a few simple steps.",
-  },
-  {
-    question: "Does the app offer templates?",
-    answer:
-      "Yes, the app offers a variety of clean and professional templates that you can customize to match your style.",
-  },
-  {
-    question: "Can this app help with job applications?",
-    answer:
-      "Yes, it helps you build a polished resume that you can confidently share with employers when applying for jobs.",
-  },
-  {
-    question: "How do I save my resume?",
-    answer:
-      "Once your resume is ready, you can save it to your account or download it as a file anytime.",
-  },
-];
-
-export default function Faqs() {
+export default function Faqs({ locale = "us" }) {
+  const content = getHomeContent(locale).faq;
   const [openIndex, setOpenIndex] = useState(0);
 
   const handleToggle = (index) => {
@@ -46,22 +20,23 @@ export default function Faqs() {
           <div className="flex items-center gap-[10px] rounded-full border border-[#6B15C6] bg-white px-[18px] py-[8px] text-[#6B15C6] shadow-[0_0_40px_#6B15C659]">
             <FiHelpCircle className="text-base" />
             <span className="text-[14px] font-semibold sm:text-[16px]">
-              FAQs
+              {content.badge}
             </span>
           </div>
 
           <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900">
-            Frequently Asked <span className="text-[#6B15C6]">Questions</span>
+            {content.headingBefore}{" "}
+            <span className="text-[#6B15C6]">{content.headingHighlight}</span>
           </h2>
 
           <p className="mt-3 text-sm sm:text-base lg:text-lg text-black">
-            Quick answers to your most common questions.
+            {content.intro}
           </p>
         </div>
 
         {/* Accordion */}
         <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-3 sm:gap-4">
-          {faqs.map((item, index) => {
+          {content.items.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (

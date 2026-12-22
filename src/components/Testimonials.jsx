@@ -1,35 +1,21 @@
 import { FaStar, FaUserCircle } from "react-icons/fa";
 import styles from "./Testimonials.module.css";
+import { getHomeContent } from "@/lib/homeLocales";
 
-const testimonials = [
-  {
-    name: "Alex M.",
-    text: "Creating my resume was so easy. I found a professional template, added my details, and downloaded my CV in just a few minutes.",
-  },
-  {
-    name: "Sophia",
-    text: "I love how simple the customization is. I could organize my experience, highlight my skills, and create a resume that looks truly professional.",
-  },
-  {
-    name: "Liam",
-    text: "The templates look clean and professional. The whole process was smooth, and I finally have a resume I'm confident sharing with employers.",
-  },
-];
+export default function Testimonials({ locale = "us" }) {
+  const content = getHomeContent(locale).testimonials;
 
-export default function Testimonials() {
   return (
     <section id="testimonials" className="w-full py-12 md:py-16">
       <div className="mycontainer">
         {/* Heading */}
         <div className="text-center max-w-full mx-auto">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900">
-            <span className="text-[#6B15C6]">Trusted</span> by Job Seekers
-            Worldwide
+            <span className="text-[#6B15C6]">{content.headingBefore}</span>{" "}
+            {content.headingAfter}
           </h2>
           <p className="mt-4 text-base sm:text-lg lg:text-xl text-black sm:max-w-[900px] mx-auto">
-            See how job seekers use Resume Builder to create professional
-            resumes, improve their CVs, and get ready for new career
-            opportunities.
+            {content.intro}
           </p>
         </div>
 
@@ -42,7 +28,7 @@ export default function Testimonials() {
                 className={styles.group}
                 aria-hidden={group === 1}
               >
-                {testimonials.map((item) => (
+                {content.items.map((item) => (
                   <div
                     key={item.name}
                     className={`${styles.card} flex flex-col items-center`}
@@ -60,7 +46,7 @@ export default function Testimonials() {
                     </h3>
 
                     <div className="mt-1 flex gap-1 text-[#FFC300]">
-                      {[...Array(5)].map((_, i) => (
+                      {Array.from({ length: item.rating }, (_, i) => (
                         <FaStar key={i} />
                       ))}
                     </div>

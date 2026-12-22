@@ -15,6 +15,7 @@ import {
 } from "react-icons/fi";
 import { FaCheckCircle, FaEnvelope } from "react-icons/fa";
 import { BsChatLeftText } from "react-icons/bs";
+import { getHomeContent } from "@/lib/homeLocales";
 
 const contactInfo = [
   { icon: FiMail, text: "hello@devsrank.com" },
@@ -47,7 +48,8 @@ async function fetchCaptcha() {
   return result;
 }
 
-export default function Contact() {
+export default function Contact({ locale = "us" }) {
+  const content = getHomeContent(locale).contact;
   const [formData, setFormData] = useState(emptyForm);
   const [captcha, setCaptcha] = useState({ image: "", token: "", answer: "" });
   const [isCaptchaLoading, setIsCaptchaLoading] = useState(true);
@@ -64,12 +66,12 @@ export default function Contact() {
     } catch {
       setFeedback({
         type: "error",
-        message: "The security check could not be loaded. Please try again.",
+        message: content.loadError,
       });
     } finally {
       setIsCaptchaLoading(false);
     }
-  }, []);
+  }, [content.loadError]);
 
   useEffect(() => {
     let active = true;
@@ -84,8 +86,7 @@ export default function Contact() {
         if (active) {
           setFeedback({
             type: "error",
-            message:
-              "The security check could not be loaded. Please try again.",
+            message: content.loadError,
           });
         }
       } finally {
@@ -97,7 +98,7 @@ export default function Contact() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [content.loadError]);
 
   const canSubmit =
     Object.values(formData).every((value) => value.trim()) &&
@@ -129,14 +130,14 @@ export default function Contact() {
       if (!response.ok) {
         setFeedback({
           type: "error",
-          message: result.error || "We couldn't send your message.",
+          message: content.sendError,
         });
 
         if (result.code === "INVALID_CAPTCHA") {
           await refreshCaptcha();
           setFeedback({
             type: "error",
-            message: result.error || "Please try a new security code.",
+            message: content.captchaError,
           });
         }
         return;
@@ -145,12 +146,12 @@ export default function Contact() {
       setFormData(emptyForm);
       setFeedback({
         type: "success",
-        message: result.message || "Your message has been sent.",
+        message: content.sentFallback,
       });
     } catch {
       setFeedback({
         type: "error",
-        message: "We couldn't send your message. Please try again.",
+        message: content.sendError,
       });
     } finally {
       setIsSubmitting(false);
@@ -165,17 +166,16 @@ export default function Contact() {
           <div className="lg:col-span-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#D3BBFF] bg-[#F7F4FF] px-4 py-2 text-sm font-semibold text-neutral-900">
               <FaEnvelope className="text-lg text-[#6B15C6]" />
-              Contact Us
+              {content.badge}
             </span>
 
             <h2 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl">
-              Get in Touch with{" "}
-              <span className="text-[#6B15C6]">Resume Builder</span>
+              {content.headingBefore}{" "}
+              <span className="text-[#6B15C6]">{content.headingHighlight}</span>
             </h2>
 
             <p className="mt-6 text-base leading-relaxed text-black sm:text-lg">
-              Have a question, feedback, or need support? We’re here to help.
-              Reach out to us anytime, and we’ll get back to you soon.
+              {content.intro}
             </p>
 
             <div className="mt-8 flex max-w-md flex-col gap-4">
@@ -208,8 +208,8 @@ export default function Contact() {
               </div>
               <h3 className="text-2xl font-bold text-neutral-900 sm:text-3xl">
                 {feedback?.type === "success"
-                  ? "Message Sent Successfully"
-                  : "Send Us a Message"}
+                  ? content.sentHeading
+                  : content.sendHeading}
               </h3>
             </div>
 
@@ -223,14 +223,13 @@ export default function Contact() {
                   aria-hidden="true"
                 />
                 <h4 className="mt-5 text-2xl font-bold text-neutral-900">
-                  Thank you for reaching out!
+                  {content.thanks}
                 </h4>
                 <p className="mt-3 max-w-md text-base leading-relaxed text-neutral-700">
-                  {feedback.message} Our team will get back to you as soon as
-                  possible.
+                  {feedback.message} {content.teamReply}
                 </p>
                 <p className="mt-4 text-sm text-neutral-500">
-                  Your message was sent through the Resume Builder website.
+                  {content.sentVia}
                 </p>
               </div>
             ) : (
@@ -246,7 +245,7 @@ export default function Contact() {
                     type="text"
                     name="firstName"
                     autoComplete="given-name"
-                    placeholder="First Name"
+                    placeholder={content.fields.firstName}
                     className={inputField}
                     value={formData.firstName}
                     onChange={(e) =>
@@ -265,7 +264,7 @@ export default function Contact() {
                     type="text"
                     name="lastName"
                     autoComplete="family-name"
-                    placeholder="Last Name"
+                    placeholder={content.fields.lastName}
                     className={inputField}
                     value={formData.lastName}
                     onChange={(e) =>
@@ -286,7 +285,7 @@ export default function Contact() {
                   type="email"
                   name="email"
                   autoComplete="email"
-                  placeholder="Email Address"
+                  placeholder={content.fields.email}
                   className={inputField}
                   value={formData.email}
                   onChange={(e) =>
@@ -315,12 +314,12 @@ export default function Contact() {
                   required
                 >
                   <option value="" disabled>
-                    Subject
+                    {content.fields.subject}
                   </option>
-                  <option value="support">Support</option>
-                  <option value="feedback">Feedback</option>
-                  <option value="partnership">Partnership</option>
-                  <option value="other">Other</option>
+                  <option value="support">{content.fields.support}</option>
+                  <option value="feedback">{content.fields.feedback}</option>
+                  <option value="partnership">{content.fields.partnership}</option>
+                  <option value="other">{content.fields.other}</option>
                 </select>
                 <FiChevronDown className="pointer-events-none absolute right-4 text-xl text-neutral-700 sm:right-6" />
               </label>
@@ -331,7 +330,7 @@ export default function Contact() {
                 <textarea
                   rows={6}
                   name="message"
-                  placeholder="Your Message"
+                  placeholder={content.fields.message}
                   className="w-full resize-none bg-transparent text-base text-neutral-900 placeholder:text-neutral-500 outline-none"
                   value={formData.message}
                   onChange={(e) =>
@@ -348,13 +347,13 @@ export default function Contact() {
               {/* CAPTCHA */}
               <div
                 role="group"
-                aria-label="Security check"
+                aria-label={content.securityCheck}
                 className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-[#EAE4F5] bg-[#FAF8FF] p-2 sm:flex"
               >
                 {captcha.image ? (
                   <Image
                     src={captcha.image}
-                    alt="CAPTCHA code with six mixed-case letters and numbers"
+                    alt={content.captchaAlt}
                     width={320}
                     height={90}
                     unoptimized
@@ -365,20 +364,20 @@ export default function Contact() {
                     className="flex h-12 w-full min-w-[88px] max-w-[190px] items-center justify-center rounded-lg border border-[#EAE4F5] bg-white text-xs text-neutral-600 sm:order-1 sm:w-[48%]"
                     role="status"
                   >
-                    {isCaptchaLoading ? "Loading..." : "Unavailable"}
+                    {isCaptchaLoading ? content.loading : content.unavailable}
                   </span>
                 )}
 
                 <input
                   type="text"
                   name="captchaAnswer"
-                  aria-label="Enter the CAPTCHA code"
+                  aria-label={content.captchaInput}
                   className="col-span-2 row-start-2 h-12 min-w-0 rounded-xl border border-[#EAE4F5] bg-white px-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-500 focus:border-[#6B15C6] sm:order-2 sm:flex-1"
                   autoComplete="off"
                   autoCapitalize="off"
                   spellCheck={false}
                   maxLength={6}
-                  placeholder="Code"
+                  placeholder={content.fields.code}
                   value={captcha.answer}
                   onChange={(e) =>
                     setCaptcha((current) => ({
@@ -393,8 +392,8 @@ export default function Contact() {
                   type="button"
                   onClick={() => void refreshCaptcha()}
                   disabled={isCaptchaLoading}
-                  aria-label="Refresh CAPTCHA"
-                  title="Get a new security code"
+                  aria-label={content.refreshCaptcha}
+                  title={content.newCode}
                   className="col-start-2 row-start-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#D3BBFF] bg-white text-[#6B15C6] transition hover:bg-[#F7F4FF] disabled:cursor-not-allowed disabled:opacity-50 sm:order-3"
                 >
                   <FiRefreshCw
@@ -422,7 +421,7 @@ export default function Contact() {
                     : "cursor-not-allowed opacity-50"
                 }`}
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
+                {isSubmitting ? content.sending : content.send}
                 <FiSend className="text-xl" aria-hidden="true" />
               </button>
               </form>

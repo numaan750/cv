@@ -1,12 +1,14 @@
-import Main from '@/components/Main'
-import React from 'react'
+import Main from "@/components/Main";
+import HomeStructuredData from "@/components/HomeStructuredData";
+import { getHomeMetadata } from "@/lib/homeMetadata";
 
-const page = () => {
+export const metadata = getHomeMetadata("us", "/");
+
+export default function HomePage() {
   return (
-    <div>
+    <>
+      <HomeStructuredData locale="us" pagePath="/" />
       <Main />
-    </div>
-  )
+    </>
+  );
 }
-
-export default page
