@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRight } from "react-icons/fa";
+import { FaApple, FaArrowRight } from "react-icons/fa";
 import BlogCard from "./BlogCard";
+import { APP_STORE_URL } from "@/lib/links";
 
 function addScrollableTableWrappers(html) {
   return html.replace(
@@ -118,6 +119,32 @@ export default function BlogPost({ post, relatedPosts }) {
                   />
                 </div>
               )}
+              <section className="mt-6 rounded-2xl border border-[#6B15C6]/15 bg-white p-5 shadow-sm sm:p-7">
+                <h2 className="text-base font-extrabold uppercase tracking-[0.12em] text-[#17152B] sm:text-lg">
+                  Recommended next
+                </h2>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#494452] sm:text-base">
+                  Build an ATS-friendly resume from your phone with ready-to-use
+                  templates and simple step-by-step tools.
+                </p>
+                <div className="mt-5 flex flex-col gap-3 min-[420px]:flex-row">
+                  <Link
+                    href={APP_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6B15C6] to-[#5412C3] px-5 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B15C6] sm:text-base"
+                  >
+                    <FaApple size={20} aria-hidden="true" />
+                    App Store
+                  </Link>
+                  <Link
+                    href="/blog"
+                    className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#6B15C6]/25 bg-white px-5 py-3 text-sm font-bold text-[#5412C3] transition-colors hover:bg-[#F3EDFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B15C6] sm:text-base"
+                  >
+                    All blogs
+                  </Link>
+                </div>
+              </section>
             </header>
 
             {post.bodyHtml ? (
